@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: niif-research-backend
+    runtime: python
+    buildCommand: |
+      pip install -r requirements.txt
+      cd frontend && npm install && npm run build && cd ..
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT_NAME
+        sync: false
+      - key: AZURE_OPENAI_API_VERSION
+        sync: false
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
+      - key: MAX_SEARCH_RESULTS_PER_QUERY
+        value: "10"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "25"

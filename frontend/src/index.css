@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+.diff-highlight {
+  background-color: #fef3c7;
+  transition: background-color 1s ease-out;
+}
+.diff-highlight-fade {
+  background-color: transparent;
+}
+
+/* Section change highlight */
+.section-highlight {
+  box-shadow: 0 0 0 2px #fcd34d;
+  background-color: rgba(255, 251, 235, 0.3);
+}
+
+/* Section collapse animation */
+.section-body {
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out;
+}
+.section-body.collapsed {
+  max-height: 0 !important;
+  opacity: 0;
+}
+.section-body.expanded {
+  opacity: 1;
+}
+
+/* Sidebar overlay slide-in */
+.sidebar-overlay {
+  animation: slideIn 0.2s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* Backdrop fade */
+.sidebar-backdrop {
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scroll anchor offset for sticky TOC */
+[id^="section-"] {
+  scroll-margin-top: 3rem;
+}
+
+/* Prevent text selection during drag */
+.dragging {
+  user-select: none;
+  cursor: row-resize !important;
+}
+
+/* Activity panel slide-in from right */
+.activity-slide-in {
+  animation: slideInRight 0.25s ease-out;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Feed entry slide-up animation */
+.feed-entry-animate {
+  animation: feedEntryIn 0.35s ease-out;
+}
+@keyframes feedEntryIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Agent active pulse ring */
+.agent-active-pulse {
+  animation: agentPulse 2s ease-in-out infinite;
+}
+@keyframes agentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0); }
+}
+
+/* Handoff divider entrance */
+.handoff-animate {
+  animation: handoffIn 0.4s ease-out;
+}
+@keyframes handoffIn {
+  from { opacity: 0; transform: scaleX(0.8); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+/* Smooth progress bar fill */
+.progress-bar-fill {
+  transition: width 0.5s ease-out;
+}
+
+/* Financial data tables */
+.prose table {
+  font-size: 0.8rem;
+  border-collapse: collapse;
+  width: 100%;
+}
+.prose thead th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.prose tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+.prose td, .prose th {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #e2e8f0;
+}
